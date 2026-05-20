@@ -1,0 +1,206 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+header {
+    background: #020617;
+    color: #f1f5f9;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 1.4rem;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+    padding: 16px 32px;
+    background: #020617;
+}
+
+nav button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    background: #1e293b;
+    color: #e2e8f0;
+    transition: background 0.2s;
+}
+
+nav button.active,
+nav button:hover {
+    background: #6366f1;
+    color: white;
+}
+
+main {
+    padding: 24px 32px;
+}
+
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+h2 {
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+    color: #c7d2fe;
+}
+
+.card {
+    background: #020617;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+}
+
+.form-grid input,
+.form-grid select {
+    padding: 8px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.btn {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #6366f1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #4f46e5;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+.btn-success {
+    background: #22c55e;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #16a34a;
+}
+
+.btn-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #d97706;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th {
+    background: #020617;
+    color: #f1f5f9;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #1e293b;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: #1e293b;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-green {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.badge-yellow {
+    background: #78350f;
+    color: #fde68a;
+}
+
+.msg {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.msg-success {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.msg-error {
+    background: #7f1d1d;
+    color: #fecaca;
+}
