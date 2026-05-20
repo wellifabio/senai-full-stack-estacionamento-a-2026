@@ -1,0 +1,284 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f1eb;
+    color: #3f3f3f;
+    line-height: 1.5;
+}
+
+
+header {
+    background: #ffc800;
+    color: white;
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #d8c3a5;
+}
+
+header h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+
+nav {
+    display: flex;
+    gap: 10px;
+    padding: 16px 40px;
+    background: #e7dcc9;
+    border-bottom: 1px solid #d1c3af;
+    flex-wrap: wrap;
+}
+
+nav button {
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
+    background: #f8f5ef;
+    color: #555;
+    transition: 0.2s ease;
+}
+
+nav button:hover {
+    background: #ffc800;
+    color: white;
+}
+
+nav button.active {
+    background: #ffc800;
+    color: white;
+    border-color: rgb(255, 248, 117);
+}
+
+
+main {
+    padding: 30px 40px;
+}
+
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 1.45rem;
+    color: #000;    
+    font-weight: 700;
+}
+
+
+.card {
+    background: #fffdfa;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd2c3;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-grid input,
+.form-grid select {
+    padding: 11px 12px;
+    border: 1px solid #cabfae;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    background: #faf7f2;
+    transition: border-color 0.2s ease;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    outline: none;
+    border-color: #ffc800;
+    background: white;
+}
+
+
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.92;
+}
+
+.btn-primary {
+    background: #ffc800;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #ffc800;
+}
+
+.btn-danger {
+    background: #ffc800;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #ffc800;
+}
+
+.btn-success {
+    background: #707070;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #707070;
+}
+
+.btn-warning {
+    background: #bc9461;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #9d784d;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #ffc800;
+    color: white;
+    padding: 13px;
+    text-align: left;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e6ddd1;
+    vertical-align: middle;
+    background: #fffdfa;
+}
+
+tr:hover td {
+    background: #f5efe6;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.badge-green {
+    background: #d9dfdc;
+    color: #4b5750;
+}
+
+.badge-yellow {
+    background: #eadcc8;
+    color: #7d6037;
+}
+
+.msg {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.msg-success {
+    background: #ebe3d7;
+    color: #5d4832;
+    border-left: 4px solid #7a1f1f;
+}
+
+.msg-error {
+    background: #f3d9d9;
+    color: #7a1f1f;
+    border-left: 4px solid #b23a2f;
+}
+
+@media (max-width: 768px) {
+
+    header,
+    nav,
+    main {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 0.82rem;
+        min-width: 650px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}

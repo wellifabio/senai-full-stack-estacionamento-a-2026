@@ -1,18 +1,18 @@
 const express = require("express");
-
 const router = express.Router();
 
-const { 
-    cadastrar, 
-    listar, 
-    buscar, 
-    atualizar, 
-    excluir } = require("../controllers/automovel.controller");
+const {
+    cadastrar,
+    listar,
+    buscar,
+    atualizar,
+    excluir
+} = require("../controllers/automovel.controller");
 
-router.post("/cadastrar", cadastrar);
-router.get("/listar", listar);
-router.get("/buscar/:id", buscar);
-router.put("/atualizar/:id", atualizar);
-router.delete("/excluir/:id", excluir);
+router.post("/veiculos", cadastrar);
+router.get("/veiculos", listar);
+router.get("/veiculos/:placa", buscar);
+router.put("/veiculos/:placa", atualizar);
+router.delete("/veiculos/:placa", excluir);
 
 module.exports = router;

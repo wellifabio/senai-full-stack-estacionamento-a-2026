@@ -3,49 +3,70 @@ const prisma = require("../data/prisma");
 const cadastrar = async (req, res) => {
     const data = req.body;
 
-    const item = await prisma.automovel.create({
-        data
-    });
-
-    res.json(item).status(201).end();
+    try {
+        const item = await prisma.automovel.create({ data });
+        return res.status(201).json(item);
+    } catch (error) {
+        return res.status(400).json({ erro: error.message });
+    }
 };
 
 const listar = async (req, res) => {
-    const lista = await prisma.automovel.findMany();
-
-    res.json(lista).status(200).end();
+    try {
+        const lista = await prisma.automovel.findMany();
+        return res.status(200).json(lista);
+    } catch (error) {
+        return res.status(500).json({ erro: "Erro ao listar" });
+    }
 };
 
 const buscar = async (req, res) => {
-    const { id } = req.params;
-    
-    const item = await prisma.automovel.findUnique({
-        where: { id : Number(id) }
-    });
+    const { placa } = req.params;
 
-    res.json(item).status(200).end();
+    try {
+        const item = await prisma.automovel.findUnique({
+            where: { placa },
+            include: { Estadias: true }
+        });
+
+        if (!item) {
+            return res.status(404).json({ erro: "Veículo não encontrado" });
+        }
+
+        return res.status(200).json(item);
+    } catch (error) {
+        return res.status(500).json({ erro: "Erro ao buscar" });
+    }
 };
 
 const atualizar = async (req, res) => {
-    const { id } = req.params;
+    const { placa } = req.params;
     const dados = req.body;
-    
-    const item = await prisma.automovel.update({
-        where: { id : Number(id) },
-        data: dados
-    });
 
-    res.json(item).status(200).end();
+    try {
+        const item = await prisma.automovel.update({
+            where: { placa },
+            data: dados
+        });
+
+        return res.status(200).json(item);
+    } catch (error) {
+        return res.status(400).json({ erro: error.message });
+    }
 };
 
 const excluir = async (req, res) => {
-    const { id } = req.params;
-    
-    const item = await prisma.automovel.delete({
-        where: { id : Number(id) }
-    });
+    const { placa } = req.params;
 
-    res.json(item).status(200).end();
+    try {
+        const item = await prisma.automovel.delete({
+            where: { placa }
+        });
+
+        return res.status(200).json(item);
+    } catch (error) {
+        return res.status(400).json({ erro: error.message });
+    }
 };
 
 module.exports = {
@@ -54,4 +75,4 @@ module.exports = {
     buscar,
     atualizar,
     excluir
-}
+};
