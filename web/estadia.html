@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Estadia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1> Controle de Estadia</h1>
+
+    <div class="card-form">
+
+      <input id="automovelPlaca" placeholder="Placa do veículo">
+      <input id="valorHora" type="number" placeholder="Valor por Hora">
+
+      <div class="botoes">
+        <button onclick="cadastrarEstadia()">Iniciar Estadia</button>
+        <button onclick="listarEstadias()">Listar</button>
+        <button onclick="irParaAutomoveis()">⬅ Voltar para Automóveis</button>
+      </div>
+
+    </div>
+
+    <div class="card-table">
+
+      <h2>Estadias</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Placa</th>
+            <th>Valor Hora</th>
+            <th>Entrada</th>
+            <th>Saída</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+
+        <tbody id="listaEstadias"></tbody>
+      </table>
+ <div class="botoes">
+  <button onclick="cadastrarEstadia()">Iniciar Estadia</button>
+  <button onclick="listarEstadias()">Listar</button>
+  <button onclick="irParaAutomoveis()">⬅ Voltar</button>
+</div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
